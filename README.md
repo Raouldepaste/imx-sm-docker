@@ -38,7 +38,7 @@ In a command line after docker is installed/in Docker Descktop:
 
 ```bash
 # 1. Clone this repo
-git clone https://github.com/<your-username>/imx-sm-docker.git
+git clone https://github.com/Raouldepaste/imx-sm-docker.git
 cd imx-sm-docker
 
 # 2. Build the image and start the container in the background
