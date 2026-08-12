@@ -1,0 +1,17 @@
+services:
+  imx-sm-dev:
+    build:
+      context: .
+      dockerfile: dockerfile
+    image: raouldepaste/imx-sm-dev
+    # Keep stdin open and allocate a TTY so the bash shell is usable
+    stdin_open: true
+    tty: true
+    volumes:
+      # Persist build output across container restarts so incremental builds work
+      - imx-sm-build:/workspace/imx-sm/build
+    working_dir: /workspace/imx-sm
+
+volumes:
+  # Named volume for the build directory - survives container removal
+  imx-sm-build:

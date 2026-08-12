@@ -1,0 +1,15 @@
+# Exclude the local imx-sm clone - the image fetches its own copy via git clone
+imx-sm/
+
+# Build artefacts that should not be in the build context
+build/
+*.o
+*.d
+*.bin
+*.elf
+*.hex
+*.map
+
+# Planning / documentation files not needed in the image
+implementation_plan.md
+docker-compose.yml

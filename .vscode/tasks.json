@@ -1,0 +1,64 @@
+{
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "label": "build-simu-tests",
+            "type": "shell",
+            "command": "make",
+            "args": [
+                "config=simu",
+                "T=all"
+            ],
+            "options": {
+                "cwd": "${workspaceFolder}"
+            },
+            "group": {
+                "kind": "build",
+                "isDefault": true
+            },
+            "problemMatcher": [
+                "$gcc"
+            ],
+            "detail": "Build the SM simulation image with the full unit-test suite (build/simu/sm)."
+        },
+        {
+            "label": "build-simu-single-test",
+            "type": "shell",
+            "command": "make",
+            "args": [
+                "config=simu",
+                "T=${input:testName}"
+            ],
+            "options": {
+                "cwd": "${workspaceFolder}"
+            },
+            "group": "build",
+            "problemMatcher": [
+                "$gcc"
+            ],
+            "detail": "Build the SM simulation image with a single unit-test group."
+        },
+        {
+            "label": "clean-simu",
+            "type": "shell",
+            "command": "make",
+            "args": [
+                "config=simu",
+                "clean"
+            ],
+            "options": {
+                "cwd": "${workspaceFolder}"
+            },
+            "group": "build",
+            "detail": "Clean the simu build output."
+        }
+    ],
+    "inputs": [
+        {
+            "id": "testName",
+            "type": "promptString",
+            "description": "Test group to build (e.g. scmi_clock, lmm_power, dev_sm_bbm)",
+            "default": "scmi_clock"
+        }
+    ]
+}
